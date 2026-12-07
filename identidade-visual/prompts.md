@@ -53,3 +53,7 @@ Use case: photorealistic-natural. Single professional documentary photograph of 
 ## 12-aereo-luz
 
 Use case: photorealistic-natural. Single professional documentary photograph of a real-looking contemporary Brazilian event scenography concept. Landscape editorial architectural photography, believable craft, precise practical construction, natural rich contrast and deep blacks, restrained grain, imperfect material surfaces, honest varied lighting. No people, no lettering, no watermark, no collages, no render, no digital surrealism or plastic gloss. Ceiling installation at an intimate evening event made of a rhythmic floating field of thin vertical amber light rods suspended over banqueting tables, discrete black cables, modern dark pavilion, high contrast but true exposure, oblique wide shot, no colorful lasers.
+
+## Papel preto da abertura
+
+Use case: photorealistic-natural. Background texture for a scenography studio website, broad landscape 3:2 composition. Full bleed overhead macro photograph of a single unfolded sheet of thoroughly crumpled matte black uncoated paper. Large irregular angular crushed facets, intermittent fine branching creases, tangible fibers and a few long folds. Genuine low-key raking studio light picks out the peaks just enough that the sheet reads as graphite on near-black with plenty of deep black valleys. Even coverage, completely monochrome. No edges of sheet, no vignette, no typography, no symbols, no plastic or foil sheen. The paper fills the whole frame.
