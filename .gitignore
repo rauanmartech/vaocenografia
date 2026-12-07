@@ -1,0 +1,10 @@
+.vercel/
+node_modules/
+.env
+.env.*
+!.env.example
+referências/
+art-temp/
+.DS_Store
+Thumbs.db
+

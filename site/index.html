@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#201f1c">
+  <title>Vão — Estúdio de Cenografia</title>
+  <meta name="description" content="Um portfólio conceitual de cenografia contemporânea para eventos. Explore passarelas, altares, luz e instalações aéreas do Estúdio Vão.">
+  <meta property="og:title" content="Vão — Estúdio de Cenografia">
+  <meta property="og:description" content="Do primeiro passo ao último olhar. Doze estudos visuais de cenografia para eventos.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/fotos/01-espelho.webp">
+  <link rel="icon" href="assets/marca/simbolo.png" type="image/png">
+  <link rel="preload" href="assets/fontes/instrument-italic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="contato.js"></script>
+  <script defer src="acervo.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="#inicio" aria-label="Vão Cenografia, início"><img src="assets/marca/simbolo.png" alt=""><span>vão<span class="brand-small">CENOGRAFIA</span></span></a>
+    <nav aria-label="Principal"><a href="#portfolio">Portfólio</a><a href="#estudio">O estúdio</a></nav>
+    <a class="contact-nav" href="#contato">Vamos conversar<span aria-hidden="true">?</span></a>
+  </header>
+  <main id="principal">
+    <section class="hero wrap" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow red"><i></i> Estúdio de cenografia</p>
+        <h1 id="hero-title">O espaço<br><em>em cena.</em></h1>
+        <p class="intro">Passarelas, altares e instalações que mudam o jeito de atravessar um evento.</p>
+        <a class="button red-button" href="#portfolio"><span class="grid-icon" aria-hidden="true"></span>Explorar portfólio</a>
+      </div>
+      <div class="hero-work">
+        <figure class="featured"><img id="hero-img" src="assets/fotos/01-espelho.webp" width="1440" height="960" alt="Passarela sinuosa de espelho entre flores alaranjadas em um pavilhão de concreto." fetchpriority="high">
+          <figcaption><span id="hero-count">01 / 12</span><span id="hero-caption">Passarela de espelho</span></figcaption>
+        </figure>
+        <button class="print" id="print-open" aria-label="Ampliar estudo Altar geométrico"><img src="assets/fotos/05-altar-geometrico-mini.webp" width="480" height="320" alt=""><span>Estudo de forma</span></button>
+        <div class="carousel-controls"><button id="hero-prev" aria-label="Ver estudo anterior">‹</button><button id="hero-next" aria-label="Ver próximo estudo">›</button></div>
+        <span id="hero-live" class="sr" aria-live="polite"></span>
+      </div>
+    </section>
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow"><i></i> Portfólio conceitual</p><h2 id="portfolio-title">Acervo <em>visual.</em></h2></div><p>Do piso ao teto, doze estudos de cenografia em imagens geradas por IA.</p></div>
+        <div class="filters" aria-label="Filtrar estudos"><button class="selected" data-filter="Todos" aria-pressed="true">Todos <small>12</small></button><button data-filter="Passarelas" aria-pressed="false">Passarelas</button><button data-filter="Altares e painéis" aria-pressed="false">Altares e painéis</button><button data-filter="Luz e aéreos" aria-pressed="false">Luz e aéreos</button></div>
+        <p class="sr" id="result-count" role="status"></p>
+        <div class="gallery" id="gallery"></div>
+        <noscript>Ative o JavaScript para filtrar e ampliar os doze estudos do acervo.</noscript>
+      </div>
+    </section>
+    <section id="estudio" class="studio"><div class="wrap studio-inner">
+      <figure><img loading="lazy" src="assets/fotos/09-aereo.webp" alt="Dobras de alumínio suspensas sob a claraboia do pavilhão."></figure>
+      <div><p class="eyebrow"><i></i> O estúdio</p><h2>Entre o chão<br>e o <em>teto.</em></h2><p>O vão é o espaço livre entre dois apoios. É ali que a cenografia acontece. Um reflexo prolonga o caminho até o altar. Uma dobra de tecido aproxima o teto da mesa.</p><p>Este caderno reúne ideias de percurso, matéria e luz para imaginar como cada encontro pode ocupar um lugar.</p></div>
+    </div></section>
+    <section class="contact" id="contato"><div class="wrap contact-inner"><div><p class="eyebrow"><i></i> Seu evento</p><h2>Vamos montar<br><em>a cena?</em></h2></div><div><p>Escolha uma referência do acervo e junte os primeiros detalhes do seu evento em um briefing.</p><button class="button dark-button" id="brief-open">Montar meu briefing</button><div id="socials"></div></div></div></section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#inicio" aria-label="Vão Cenografia, início"><img loading="lazy" src="assets/marca/simbolo.png" alt=""><span>vão<span class="brand-small">CENOGRAFIA</span></span></a><span>Estúdio de cenografia · Apresentação conceitual</span><a href="#inicio">Voltar ao início</a></footer>
+  <dialog id="viewer" aria-labelledby="view-title"><div class="view-content"><div class="view-top"><span class="eyebrow">Acervo visual</span><button class="close" aria-label="Fechar imagem">×</button></div><img id="view-img" alt=""><div class="view-detail"><div><p id="view-meta" class="eyebrow"></p><h3 id="view-title"></h3><p id="view-desc"></p></div><div class="carousel-controls"><button id="view-prev" aria-label="Estudo anterior">‹</button><button id="view-next" aria-label="Próximo estudo">›</button></div></div><button id="use-study" class="text-button">Usar no meu briefing</button></div></dialog>
+  <dialog id="brief" aria-labelledby="brief-title"><form id="brief-form"><div class="view-top"><span class="eyebrow"><i></i> Seu evento</span><button type="button" class="close" aria-label="Fechar briefing">×</button></div><h3 id="brief-title">Primeiro <em>briefing.</em></h3><p>Salve um resumo para compartilhar com o cenógrafo.</p><label for="event">Qual é o evento?</label><input id="event" required maxlength="180" placeholder="Ex. Casamento no jardim"><label for="reference">Referência do acervo</label><select id="reference"><option value="">Ainda em aberto</option></select><label for="details">O que você imagina? <small>(opcional)</small></label><textarea id="details" rows="3" maxlength="1800" placeholder="Local, data, materiais ou ideias que gostaria de explorar."></textarea><button type="submit" class="button dark-button">Baixar briefing (.txt)</button><p role="status" id="saved"></p></form></dialog>
+</body></html>
+
