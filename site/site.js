@@ -89,32 +89,67 @@ for (const button of document.querySelectorAll('[data-filter]')) {
 }
 filterGallery('Todos');
 
+const briefForm = byId('brief-form');
+const referenceGrid = byId('reference-grid');
 for (const study of acervo) {
-  byId('reference').add(new Option(study.titulo, study.titulo));
+  const card = document.createElement('label');
+  card.className = 'reference-card';
+  const check = document.createElement('input');
+  check.type = 'checkbox';
+  check.id = 'ref-' + study.arquivo;
+  check.value = study.titulo;
+  const img = document.createElement('img');
+  img.loading = 'lazy';
+  img.src = photo(study, true);
+  img.alt = '';
+  const caption = document.createElement('span');
+  caption.textContent = study.titulo;
+  card.append(check, img, caption);
+  referenceGrid.append(card);
 }
+function selectedReferences() {
+  return Array.from(referenceGrid.querySelectorAll('input:checked'), input => input.value);
+}
+function updateCount() {
+  const count = selectedReferences().length;
+  byId('selection-count').textContent = count === 1 ? '1 referência selecionada' : count + ' referências selecionadas';
+}
+referenceGrid.addEventListener('change', updateCount);
+if (contatos.whatsapp) briefForm.action = contatos.whatsapp;
+else byId('brief-whatsapp').hidden = true;
 function openBrief() {
+  updateCount();
   byId('saved').textContent = '';
   brief.showModal();
 }
 byId('brief-open').addEventListener('click', openBrief);
 byId('use-study').addEventListener('click', () => {
-  byId('reference').value = viewerStudies[viewerIndex].titulo;
+  byId('ref-' + viewerStudies[viewerIndex].arquivo).checked = true;
   viewer.close();
   openBrief();
 });
-byId('brief-form').addEventListener('submit', event => {
-  event.preventDefault();
+briefForm.addEventListener('submit', event => {
   const title = byId('event').value.trim();
   if (!title) {
+    event.preventDefault();
     byId('event').setCustomValidity('Escreva o tipo de evento.');
     byId('event').reportValidity();
     return;
   }
-  const summary = [
-    'VÃO CENOGRAFIA — BRIEFING', '', 'Evento: ' + title,
-    'Referência visual: ' + (byId('reference').value || 'Em aberto'),
-    '', 'Ideias para o evento', byId('details').value.trim() || 'Em aberto'
-  ].join('\r\n');
+  const references = selectedReferences();
+  const lines = [
+    '*Briefing de cenografia*', '', '*Evento*', title,
+    '', '*Referências do acervo*',
+    ...(references.length ? references.map(name => '• ' + name) : ['Ainda em aberto'])
+  ];
+  const details = byId('details').value.trim();
+  if (details) lines.push('', '*Ideias para o evento*', details);
+  if (contatos.whatsapp && event.submitter !== byId('brief-download')) {
+    byId('whatsapp-message').value = lines.join('\n');
+    return;
+  }
+  event.preventDefault();
+  const summary = lines.map(line => line.replace(/^\*(.+)\*$/, '$1')).join('\r\n');
   const url = URL.createObjectURL(new Blob(['\uFEFF', summary], {type:'text/plain;charset=utf-8'}));
   const link = document.createElement('a');
   link.href = url;

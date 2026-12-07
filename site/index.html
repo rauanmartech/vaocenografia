@@ -49,7 +49,12 @@
     </section>
     <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow"><i></i> Portfólio conceitual</p><h2 id="portfolio-title">Acervo <em>visual.</em></h2></div><p>Do piso ao teto, doze estudos de cenografia em imagens geradas por IA.</p></div>
+        <div class="section-heading">
+          <div><p class="eyebrow"><i></i> Portfólio conceitual</p><h2 id="portfolio-title">Acervo <em>visual.</em></h2></div>
+          <figure class="acervo-note">
+            <img src="assets/marca/do-piso-ao-teto.webp" alt="Do piso ao teto" width="540" height="216" loading="lazy">
+          </figure>
+        </div>
         <div class="filters" aria-label="Filtrar estudos"><button class="selected" data-filter="Todos" aria-pressed="true">Todos <small>12</small></button><button data-filter="Passarelas" aria-pressed="false">Passarelas</button><button data-filter="Altares e painéis" aria-pressed="false">Altares e painéis</button><button data-filter="Luz e aéreos" aria-pressed="false">Luz e aéreos</button></div>
         <p class="sr" id="result-count" role="status"></p>
         <div class="gallery" id="gallery"></div>
@@ -60,10 +65,39 @@
       <figure><img loading="lazy" src="assets/fotos/09-aereo.webp" alt="Dobras de alumínio suspensas sob a claraboia do pavilhão."></figure>
       <div><p class="eyebrow"><i></i> O estúdio</p><h2>Entre o chão<br>e o <em>teto.</em></h2><p>O vão é o espaço livre entre dois apoios. É ali que a cenografia acontece. Um reflexo prolonga o caminho até o altar. Uma dobra de tecido aproxima o teto da mesa.</p><p>Este caderno reúne ideias de percurso, matéria e luz para imaginar como cada encontro pode ocupar um lugar.</p></div>
     </div></section>
-    <section class="contact" id="contato"><div class="wrap contact-inner"><div><p class="eyebrow"><i></i> Seu evento</p><h2>Vamos montar<br><em>a cena?</em></h2></div><div><p>Escolha uma referência do acervo e junte os primeiros detalhes do seu evento em um briefing.</p><button class="button dark-button" id="brief-open">Montar meu briefing</button><div id="socials"></div></div></div></section>
+    <section class="contact" id="contato">
+      <svg class="contact-rays" aria-hidden="true" focusable="false" viewBox="0 0 420 150" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt">
+        <path d="M70 0 419 39 M78 7 188 31 M202 34 326 61"/>
+        <path d="M51 8 222 90 M43 12 101 55 M110 62 176 112"/>
+        <path d="M34 16 94 124 M22 11 15 146 M14 6 -15 66"/>
+        <path d="M60 4 269 75 M42 18 125 111 M29 17 51 141"/>
+      </svg>
+      <div class="wrap contact-inner"><div><p class="eyebrow"><i></i> Seu evento</p><h2>Vamos montar<br><em>a cena?</em></h2></div><div><p>Escolha as imagens que combinam com seu evento e envie suas ideias pelo WhatsApp.</p><button class="button dark-button" id="brief-open">Montar meu briefing</button><div id="socials"></div></div></div>
+    </section>
   </main>
   <footer class="wrap"><a class="brand" href="#inicio" aria-label="Vão Cenografia, início"><img loading="lazy" src="assets/marca/simbolo.png" alt=""><span>vão<span class="brand-small">CENOGRAFIA</span></span></a><span>Estúdio de cenografia · Apresentação conceitual</span><a href="#inicio">Voltar ao início</a></footer>
   <dialog id="viewer" aria-labelledby="view-title"><div class="view-content"><div class="view-top"><span class="eyebrow">Acervo visual</span><button class="close" aria-label="Fechar imagem">×</button></div><img id="view-img" alt=""><div class="view-detail"><div><p id="view-meta" class="eyebrow"></p><h3 id="view-title"></h3><p id="view-desc"></p></div><div class="carousel-controls"><button id="view-prev" aria-label="Estudo anterior">‹</button><button id="view-next" aria-label="Próximo estudo">›</button></div></div><button id="use-study" class="text-button">Usar no meu briefing</button></div></dialog>
-  <dialog id="brief" aria-labelledby="brief-title"><form id="brief-form"><div class="view-top"><span class="eyebrow"><i></i> Seu evento</span><button type="button" class="close" aria-label="Fechar briefing">×</button></div><h3 id="brief-title">Primeiro <em>briefing.</em></h3><p>Salve um resumo para compartilhar com o cenógrafo.</p><label for="event">Qual é o evento?</label><input id="event" required maxlength="180" placeholder="Ex. Casamento no jardim"><label for="reference">Referência do acervo</label><select id="reference"><option value="">Ainda em aberto</option></select><label for="details">O que você imagina? <small>(opcional)</small></label><textarea id="details" rows="3" maxlength="1800" placeholder="Local, data, materiais ou ideias que gostaria de explorar."></textarea><button type="submit" class="button dark-button">Baixar briefing (.txt)</button><p role="status" id="saved"></p></form></dialog>
+  <dialog id="brief" aria-labelledby="brief-title">
+    <form id="brief-form" method="get" target="_blank" rel="noopener">
+      <div class="view-top"><span class="eyebrow"><i></i> Seu evento</span><button type="button" class="close" aria-label="Fechar briefing">×</button></div>
+      <h3 id="brief-title">Primeiro <em>briefing.</em></h3>
+      <label for="event">Qual é o evento?</label>
+      <input id="event" required maxlength="180" placeholder="Ex. Casamento no jardim">
+      <fieldset class="brief-studies">
+        <legend>Quais referências combinam com seu evento?</legend>
+        <p>Marque quantas imagens quiser.</p>
+        <div id="reference-grid"></div>
+        <p id="selection-count" role="status"></p>
+      </fieldset>
+      <label for="details">O que você imagina? <small>(opcional)</small></label>
+      <textarea id="details" rows="3" maxlength="1800" placeholder="Local, data, materiais ou ideias que gostaria de explorar."></textarea>
+      <input type="hidden" name="text" id="whatsapp-message">
+      <div class="brief-actions">
+        <button type="submit" id="brief-whatsapp" class="button dark-button">Abrir briefing no WhatsApp</button>
+        <button type="submit" id="brief-download" class="text-button">Baixar briefing (.txt)</button>
+      </div>
+      <p role="status" id="saved"></p>
+    </form>
+  </dialog>
 </body></html>
 
